@@ -14,6 +14,7 @@
 -NodeMCU (version with CP2102) (e.g. [ebay link](https://www.ebay.co.uk/itm/NodeMcu-ESP8266-ESP-12E-CH340-WIFI-4MB-CP2102-Lua-USB-Arduino-Raspberry-PI-IoT/263103158702))  
 -RC522 RFID reader module (e.g. [ebay link](https://www.ebay.co.uk/itm/RFID-RC522-Mifare-Card-reader-Arduino-or-raspberry-pi-UK-Stock/161862594146))  
 -SSD1306 OLED 1.3" display (i2C - 4 pin version) (e.g. [ebay link](https://www.ebay.co.uk/itm/1-3-128x64-IIC-I2C-SPI-OLED-Display-Module-for-Arduino-White-Blue-/282358769160))  
+> I recommend using SH1106 display instead. It's bigger and code was changed to import SH1106 instead of SSD1306 (see the top of the GUI.h and GUI.cpp files where the display is imported/defined if you'd like to actually use SSD1306) (you'll just have to uncomment/change one line that is already there, I'm sure you'll see it).  
 -MIFARE 1K RFID card with changeable UID - 13.56Mhz (e.g. [ebay link](https://www.ebay.co.uk/itm/5PCS-UID-card-Changeable-with-Phone-0-Sector-0-block-Rewritable-M1-IC-card-UK/272720001067))  
 -some RFID card to copy (only 13.56Mhz cards can be read/written by this particular card reader module)  
 -7 buttons  (e.g. [ebay link](https://www.ebay.co.uk/itm/100Pcs-6-6-5-mm-4Pin-Tactile-Touch-Push-Button-Switch-Tact-Switches-6-X-6-X-5mm/191737340275))  
