@@ -14,17 +14,17 @@
 There are 2 switches at the top of the PCB. The one of the right is a power switch. The one on the left connects GPIO 0 of Esp-12F to GND (allowing it to be programmed). "W" - working mode, "P" - programming mode.  
 
 # Parts list 
-- [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102)  
+- [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies, or £1 from me for 1)  
 > OSH Park is too costly (because of the size of the board), it's much cheaper to order from JLCPCB in this case. I have few spare ones and I'd be happy to sell them for £1 + Royal Mail postage cost (including most of the small parts except RC522, battery, Esp-12F and SH1106 display), just let me know if you need it (michalmonday17@gmail.com).  
-- [Esp-12F](https://www.aliexpress.com/item/Free-shipping-10pcs-ESP8266-serial-WIFI-wireless-module-wireless-transceiver/2037396994.html)  
-- [SH1106 display](https://www.aliexpress.com/item/1PCS-1-3-OLED-module-white-blue-color-128X64-1-3-inch-OLED-LCD-LED-Display/32683739839.html)  
-- RFID module ([RC522](https://www.aliexpress.com/item/13-56MHz-RFID-Module-For-Arduino-MF-RC522-RC-522-Reader-Writer-Sensor-Card-Module-I2C/32785550279.html))  
-- Battery ([Li-on 3.7V 350mAh 303040](https://www.aliexpress.com/item/1-2-4Pcs-303040-lithium-polymer-battery-Rechargeable-Li-ion-Battery-3-7V-350-mAh-With/32957251209.html))
+- [Esp-12F](https://www.aliexpress.com/item/Free-shipping-10pcs-ESP8266-serial-WIFI-wireless-module-wireless-transceiver/2037396994.html) (£2)  
+- [SH1106 display](https://www.aliexpress.com/item/1PCS-1-3-OLED-module-white-blue-color-128X64-1-3-inch-OLED-LCD-LED-Display/32683739839.html) (£3)  
+- RFID module ([RC522](https://www.aliexpress.com/item/13-56MHz-RFID-Module-For-Arduino-MF-RC522-RC-522-Reader-Writer-Sensor-Card-Module-I2C/32785550279.html)) (£1)  
+- Battery ([Li-on 3.7V 350mAh 303040](https://www.aliexpress.com/item/1-2-4Pcs-303040-lithium-polymer-battery-Rechargeable-Li-ion-Battery-3-7V-350-mAh-With/32957251209.html)) (£4)
 > It just fits perfectly
-- Voltage regulator [AMS1117-3.3V](https://www.aliexpress.com/item/50PCS-AMS1117-series-AMS1117-3-3V-AMS1117-ADJ-AMS1117-1-8V-AMS1117-1-2V-AMS1117-5/32844980545.html)  
-- Buttons (6x [6\*6\*5mm silicone silent SMD](https://www.aliexpress.com/item/50PCS-lot-Silent-button-6-6-5MM-Silicone-switch-SMD/32788804498.html))  
-- Switches (2x [MSK-12C02](https://www.aliexpress.com/item/50Pcs-Mini-7-Pin-On-Off-1P2T-SPDT-MSK-12C02-SMD-Toggle-Slide-Switch-For-MP3/32839604589.html))  
-- [0603 SMD Resistors](https://www.aliexpress.com/item/100pcs-0603-SMD-1-8W-chip-resistor-resistors-0-ohm-10M-0R-1K-4-7K-4K7/32847135098.html) 
+- Voltage regulator [AMS1117-3.3V](https://www.aliexpress.com/item/50PCS-AMS1117-series-AMS1117-3-3V-AMS1117-ADJ-AMS1117-1-8V-AMS1117-1-2V-AMS1117-5/32844980545.html) (£1.5)  
+- Buttons (6x [6\*6\*5mm silicone silent SMD](https://www.aliexpress.com/item/50PCS-lot-Silent-button-6-6-5MM-Silicone-switch-SMD/32788804498.html)) (£2)  
+- Switches (2x [MSK-12C02](https://www.aliexpress.com/item/50Pcs-Mini-7-Pin-On-Off-1P2T-SPDT-MSK-12C02-SMD-Toggle-Slide-Switch-For-MP3/32839604589.html)) (£2)  
+- [0603 SMD Resistors](https://www.aliexpress.com/item/100pcs-0603-SMD-1-8W-chip-resistor-resistors-0-ohm-10M-0R-1K-4-7K-4K7/32847135098.html) (~£0.6 each type, it may be cheaper to find a ready set of different values) 
     - 2x 10k
     - 1x 4.7k 
     - 1x 2.2k 
@@ -32,14 +32,14 @@ There are 2 switches at the top of the PCB. The one of the right is a power swit
     - 1x 680 Ohm  
     - 1x 470 Ohm  
     - 1x 220 Ohm  
-- [Standard through-hole resistors](https://www.aliexpress.com/item/100pcs-set-1-4W-Resistance-1-Metal-Film-Resistor-Pack-Assorted-Kit-1K-2K-4-7K/32861819464.html)  
+- [Standard through-hole resistors](https://www.aliexpress.com/item/100pcs-set-1-4W-Resistance-1-Metal-Film-Resistor-Pack-Assorted-Kit-1K-2K-4-7K/32861819464.html) (£2)  
     - 1x 100k  
     - 1x 220k  
 > These are required because PCB is not perfect and requires cutting one trace and soldering 2 of these. See [Additional info section](#additional-info).  
-- [Capacitors](https://www.aliexpress.com/item/100pcs-1PF-10UF-0603-SMD-50V-X7R-10-100nf-104K-4-7UF-1UF-10UF-2-2UF/32883367230.html)  
+- [Capacitors](https://www.aliexpress.com/item/100pcs-1PF-10UF-0603-SMD-50V-X7R-10-100nf-104K-4-7UF-1UF-10UF-2-2UF/32883367230.html) (~£1 each type)  
     - 2x 10uF   
     - 1x 1uF   
-- [Male 51005 2.0mm connector](https://www.aliexpress.com/item/10pcs-5pairs-51005-Male-Female-Connector-SYMA-X5C-X5A-X5SW-2-0mm-2-Pin-Battery-Connector/32823826991.html)  
+- [Male 51005 2.0mm connector](https://www.aliexpress.com/item/10pcs-5pairs-51005-Male-Female-Connector-SYMA-X5C-X5A-X5SW-2-0mm-2-Pin-Battery-Connector/32823826991.html) (£2)  
 > Beware because they're selling female as male and vice-versa, I didn't pay attention to the pictures and had to order again after receiving female connector that supposed to be male. This connector is not essential for this device, it just allows charging it conveniently with a charger like [this](https://www.aliexpress.com/item/4pcs-3-7V-JJRC-H31-400mAh-3-7V-30C-Lipo-Battery-and-4in1-Battery-charger-box/32831397411.html).    
 
 # Schematic and EasyEDA project
