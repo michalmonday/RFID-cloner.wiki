@@ -1,23 +1,87 @@
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/front.jpg" width="400" />   
+
 # List of contents
-* []()  
-* []()  
-* []()  
-* []()  
-* []()  
-* []()  
+* [Function of the switches](#function-of-the-switches)  
+* [Parts list](#parts-list)  
+* [Schematic and EasyEDA project](#schematic-and-easyeda-project)  
+* [Programming Esp-12F](#programming-esp-12f)  
+* [Additional info](#additional-info)  
+* [Pictures](#pictures)  
 
 # Function of the switches
 There are 2 switches at the top of the PCB. The one of the right is a power switch. The one on the left connects GPIO 0 of Esp-12F to GND (allowing it to be programmed).  
 
-# Parts list
+# Parts list 
+- [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102)  
+> OSH Park is too costly (because of the size of the board), it's much cheaper to order from JLCPCB in this case. I have few spare ones and I'd be happy to sell them for £1 + Royal Mail postage cost, just let me know if you need it (michalmonday17@gmail.com).  
+- [Esp-12F](https://www.aliexpress.com/item/Free-shipping-10pcs-ESP8266-serial-WIFI-wireless-module-wireless-transceiver/2037396994.html)  
+- [SH1106 display](https://www.aliexpress.com/item/1PCS-1-3-OLED-module-white-blue-color-128X64-1-3-inch-OLED-LCD-LED-Display/32683739839.html)  
+- RFID module ([RC522](https://www.aliexpress.com/item/13-56MHz-RFID-Module-For-Arduino-MF-RC522-RC-522-Reader-Writer-Sensor-Card-Module-I2C/32785550279.html))  
+- Battery ([Li-on 3.7V 350mAh 303040](https://www.aliexpress.com/item/1-2-4Pcs-303040-lithium-polymer-battery-Rechargeable-Li-ion-Battery-3-7V-350-mAh-With/32957251209.html))
+> It just fits perfectly
+- Voltage regulator [AMS1117-3.3V](https://www.aliexpress.com/item/50PCS-AMS1117-series-AMS1117-3-3V-AMS1117-ADJ-AMS1117-1-8V-AMS1117-1-2V-AMS1117-5/32844980545.html)  
+- Buttons (6x [6\*6\*5mm silicone silent SMD](https://www.aliexpress.com/item/50PCS-lot-Silent-button-6-6-5MM-Silicone-switch-SMD/32788804498.html))  
+- Switches (2x [MSK-12C02](https://www.aliexpress.com/item/50Pcs-Mini-7-Pin-On-Off-1P2T-SPDT-MSK-12C02-SMD-Toggle-Slide-Switch-For-MP3/32839604589.html))  
+- [0603 SMD Resistors](https://www.aliexpress.com/item/100pcs-0603-SMD-1-8W-chip-resistor-resistors-0-ohm-10M-0R-1K-4-7K-4K7/32847135098.html) 
+    - 2x 10k
+    - 1x 4.7k 
+    - 1x 2.2k 
+    - 2x 1K
+    - 1x 680 Ohm  
+    - 1x 470 Ohm  
+    - 1x 220 Ohm  
+- [Standard through-hole resistors](https://www.aliexpress.com/item/100pcs-set-1-4W-Resistance-1-Metal-Film-Resistor-Pack-Assorted-Kit-1K-2K-4-7K/32861819464.html)  
+    - 1x 100k  
+    - 1x 220k  
+> These are required because PCB is not perfect and requires cutting one trace and soldering 2 of these. See [Additional info section](#additional-info).  
+- [Capacitors](https://www.aliexpress.com/item/100pcs-1PF-10UF-0603-SMD-50V-X7R-10-100nf-104K-4-7UF-1UF-10UF-2-2UF/32883367230.html)  
+    - 2x 10uF   
+    - 1x 1uF   
+- [Male 51005 2.0mm connector](https://www.aliexpress.com/item/10pcs-5pairs-51005-Male-Female-Connector-SYMA-X5C-X5A-X5SW-2-0mm-2-Pin-Battery-Connector/32823826991.html)  
+> Beware because they're selling female as male and vice-versa, I didn't pay attention to the pictures and had to order again after receiving female connector that supposed to be male. This connector is not essential for this device, it just allows charging it conveniently with a charger like [this](https://www.aliexpress.com/item/4pcs-3-7V-JJRC-H31-400mAh-3-7V-30C-Lipo-Battery-and-4in1-Battery-charger-box/32831397411.html).    
 
 # Schematic and EasyEDA project
 https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102
 
-# Programming esp
+# Programming Esp-12F
+FT232RL module is required.  
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/ft232rl.jpg" width="400" />  
+
+The PCB has pins at the side that fit that module perfectly, FT232 can be insterted and with a little pressure no soldering is required.   
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/programming%20pins.jpg" width="400" />   
+
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/ft232rl%20inserted.jpg" width="400" />   <br>
+
+### Steps:
+1. Turn off the device and flip the left switch towards letter P (meaning "programming").  
+2. Insert the FT232RL module into the device as shown on the images above, then plug FT232RL into USB port in your PC.  
+3. Turn on the device (by using the right switch).  
+4. Open the project in Arduino IDE and select the following settings:  
+
+![settings image](https://camo.githubusercontent.com/d30cec81ca987c070bb87b6a17ad81a9f7631723/68747470733a2f2f692e696d6775722e636f6d2f557a4f746449692e706e67)  
+
+5. Press upload button in Arduino IDE and apply some "sideways" pressure on the FT232RL to make sure its' pins are in contact with the metal holes of the device at all time during upload (see gif below).  
+
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/programming_gif.gif" width="400" />   
+
+The code should start compiling and uploading.  
 
 # Additional info
-mention how design requires 2 "through-hole" resistors near ADC pin of Esp-12F  
-mention how it may be good idea to manually adjust the expected button readings in the code  
+The PCB is not perfect and requires:
+- cutting one trace  
+- adding 2 "through hole" resitors  
+- adding 1 wire connection  
+See image below:  
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/trace%20to%20cut.jpg" width="400" />    
+ 
 
 # Pictures
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/back.jpg" width="400" /> <br>  
+
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/side.jpg" width="400" /> <br>  
+
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/insides.jpg" width="400" /> <br>  
+
+Comparison with previous version size/shape:  
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/comparison with previous.jpg" width="400" /> <br>  
+
