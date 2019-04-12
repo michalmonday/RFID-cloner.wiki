@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/front.jpg" width="400" />   
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/turn%20on.gif" width="400" />   
 
 # List of contents
 * [Function of the switches](#function-of-the-switches)  
@@ -9,7 +9,9 @@
 * [Pictures](#pictures)  
 
 # Function of the switches
-There are 2 switches at the top of the PCB. The one of the right is a power switch. The one on the left connects GPIO 0 of Esp-12F to GND (allowing it to be programmed).  
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/switches.jpg" width="400" />    
+
+There are 2 switches at the top of the PCB. The one of the right is a power switch. The one on the left connects GPIO 0 of Esp-12F to GND (allowing it to be programmed). "W" - working mode, "P" - programming mode.  
 
 # Parts list 
 - [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102)  
@@ -66,6 +68,8 @@ The PCB has pins at the side that fit that module perfectly, FT232 can be inster
 
 The code should start compiling and uploading.  
 
+6. After upload is complete, remove the FT232RL, slide the left switch towards letter "W" (meaning "working mode") and reset device by using right switch (power switch).   
+
 # Additional info
 The PCB is not perfect and requires:
 - cutting one trace  
@@ -73,7 +77,12 @@ The PCB is not perfect and requires:
 - adding 1 wire connection  
 See image below:  
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/trace%20to%20cut.jpg" width="400" />    
+
+There's a layer of around 2-3mm hot glue between the battery and RC522 module. RC522 cannot sit directly on the battery because it interferes with RFID communication (cards were unable to read or readings were incomplete until I moved it away).  
  
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/hot%20glue%20distancing.jpg" width="400" />   
+
+Before soldering display and rfid module use hot glue or blue tac to position them. Re-positioning may bevery difficult if all the pins are soldered already.  
 
 # Pictures
 From the back:  
