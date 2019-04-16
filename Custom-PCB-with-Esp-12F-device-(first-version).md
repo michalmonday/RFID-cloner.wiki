@@ -15,7 +15,7 @@ There are 2 switches at the top of the PCB. The one of the right is a power swit
 
 # Parts list 
 - [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies, or £1 from me for 1)  
-> OSH Park is too costly (because of the size of the board), it's much cheaper to order from JLCPCB in this case. I have few spare ones and I'd be happy to sell them for £1 + Royal Mail postage cost (including most of the small parts except RC522, battery, Esp-12F and SH1106 display), just let me know if you need it (michalmonday17@gmail.com).  
+> OSH Park is too costly (because of the size of the board), it's much cheaper to order from JLCPCB in this case.     
 - [Esp-12F](https://www.aliexpress.com/item/Free-shipping-10pcs-ESP8266-serial-WIFI-wireless-module-wireless-transceiver/2037396994.html) (£2)  
 - Display ([4-pin I2C SH1106](https://www.aliexpress.com/item/1PCS-1-3-OLED-module-white-blue-color-128X64-1-3-inch-OLED-LCD-LED-Display/32683739839.html)) (£3)  
 - RFID module ([RC522](https://www.aliexpress.com/item/13-56MHz-RFID-Module-For-Arduino-MF-RC522-RC-522-Reader-Writer-Sensor-Card-Module-I2C/32785550279.html)) (£1)  
