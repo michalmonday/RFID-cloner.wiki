@@ -2,6 +2,7 @@
 
 # List of contents
 * [Function of the switches](#function-of-the-switches)  
+* [How the buttons work](#how-the-buttons-work)  
 * [Parts list](#parts-list)  
 * [Schematic and EasyEDA project](#schematic-and-easyeda-project)  
 * [Programming Esp-12F](#programming-esp-12f)  
@@ -12,6 +13,12 @@
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/switches.jpg" width="400" />    
 
 There are 2 switches at the top of the PCB. The one of the right is a power switch. The one on the left connects GPIO 0 of Esp-12F to GND (allowing it to be programmed). "W" - working mode, "P" - programming mode.  
+
+# How the buttons work
+There are 6 buttons, Esp-12F has only 9 "general purpose input-output" (GPIO) pins (excluding RX and TX pins), 5 of them are used to connect RFID module, 2 of them are used to connect the display. As you can see there is not many pins left, for that reason all the buttons are connected to "analog to digital converter" (ADC) pin. The program reads voltage of the ADC pin and determines what button is pressed depending on the voltage. Resistors with different values are connected to buttons resulting in a set of voltage dividers.
+
+<img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/schematic_buttons.png" width=400 />
+
 
 # Parts list 
 - [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies, or £1 from me for 1)  
