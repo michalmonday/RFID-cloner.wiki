@@ -3,6 +3,7 @@
 # List of contents
 * [Function of the switches](#function-of-the-switches)  
 * [How the buttons work](#how-the-buttons-work)  
+* [How to calibrate buttons](#how-to-calibrate-buttons)  
 * [Parts list](#parts-list)  
 * [Schematic and EasyEDA project](#schematic-and-easyeda-project)  
 * [Programming Esp-12F](#programming-esp-12f)  
@@ -19,6 +20,43 @@ There are 6 buttons, Esp-12F has only 9 "general purpose input-output" (GPIO) pi
 
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/schematic_buttons.png" width=400 />
 
+When you buy resistors they usually have a percentage value (tolerance) in their description. That percentage (e.g. 5% or 1%) is how innacurate may be the resistors. For example:
+1k resistor (1000 Ohm) with 5% tolerance can have the real resistance of 1.05k (1050 Ohm).  
+1k resistor (1000 Ohm) with 1% tolerance can have the real resistance of 1.01k (1010 Ohm).  
+As you can see the lower the tolerance the better the accuracy.
+
+For this project I used 5% resistors, the inaccuracy of them as well as the changing voltage of the battery (as it discharges) influences the analog readings used to detect buttons being pressed. This is solved in the following 2 ways:  
+1. The code auto adjusts the expected readings of all buttons (that is the reason for the 10k resistor that pulls ADC high even when no buttons are pressed, it provides the reading that decreases respectively to battery level and becomes reference point to adjust other expected readings).  
+2. The readings of the ADC pin when buttons are pressed have to be copied into the code (Buttons.cpp file) which is described in the following section.  
+
+# How to calibrate buttons
+1. Get the reading values for each button when it's pressed, see this video on how to do it:  
+https://www.youtube.com/watch?v=T5_B_4qfb1Y   
+(values in the top-right corner are the readings to get)
+
+In the video I navigate to "buttons calibration" from the menu and well working buttons are required for that so it is the best to enter that "button calibration" mode programatically by temporarily replacing 1 line from GUI.cpp in the `void GUI::Init()` method. The line to replace is:  
+```cpp
+gui_mode = MODE_INTRO; 
+```  
+
+It should become:
+```cpp
+gui_mode = MODE_BUTTON_CALIBRATION_VIEW;
+```  
+
+This way after uploading the code and turning on the device you'll see the numbers presented in the video that will finally have to be copied into the following part of Buttons.cpp file:  
+
+```cpp 
+ButtonMap buttonMap[BUTTON_COUNT] = {
+ 44.5, BUTTON_NONE, "NONE", [](){},
+ 82.0, BUTTON_UP, "UP", [](){},
+ 150.0, BUTTON_DOWN, "DOWN", [](){},
+ 243.0, BUTTON_LEFT, "LEFT", [](){},
+ 342.0, BUTTON_RIGHT, "RIGHT", [](){},
+ 480.0, BUTTON_YES, "ACCEPT", [](){},
+ 660.0, BUTTON_NO, "DECLINE", [](){},
+};
+```  
 
 # Parts list 
 - [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies, or £1 from me for 1)  
