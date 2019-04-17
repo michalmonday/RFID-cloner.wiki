@@ -30,7 +30,7 @@ For this project I used 5% resistors, the inaccuracy of them as well as the chan
 2. The readings of the ADC pin when buttons are pressed have to be copied into the code (Buttons.cpp file) which is described in the following section.  
 
 # How to calibrate buttons
-1. Get the reading values for each button when it's pressed, see this video on how to do it:  
+First get the reading values for each button when it's pressed, see this video on how to do it:  
 https://www.youtube.com/watch?v=T5_B_4qfb1Y   
 (values in the top-right corner are the readings to get)
 
