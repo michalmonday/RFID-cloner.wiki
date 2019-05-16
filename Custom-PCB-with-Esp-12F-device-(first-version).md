@@ -59,7 +59,7 @@ ButtonMap buttonMap[BUTTON_COUNT] = {
 ```  
 
 # Parts list 
-- [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies, or £1 from me for 1)  
+- [PCB](https://easyeda.com/michalmonday17/rfid-cloner-without-cp2102) (￡5.57 from JLCPCB for 10 copies)  
 > OSH Park is too costly (because of the size of the board), it's much cheaper to order from JLCPCB in this case. I listed few [assembled PCBs on Tindie](https://www.tindie.com/products/michalmonday/pimp-my-rc522-board-gameboy-style-esp-12f-based/), if you need the plain PCB without any parts just let me know.       
 - [Esp-12F](https://www.aliexpress.com/item/Free-shipping-10pcs-ESP8266-serial-WIFI-wireless-module-wireless-transceiver/2037396994.html) (£2)  
 - Display ([4-pin I2C SH1106](https://www.aliexpress.com/item/1PCS-1-3-OLED-module-white-blue-color-128X64-1-3-inch-OLED-LCD-LED-Display/32683739839.html)) (£3)  
