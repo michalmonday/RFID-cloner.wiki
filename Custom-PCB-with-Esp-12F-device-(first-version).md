@@ -107,6 +107,9 @@ The PCB has pins at the side that fit that module perfectly, FT232 can be inster
 
 ![settings image](https://camo.githubusercontent.com/d30cec81ca987c070bb87b6a17ad81a9f7631723/68747470733a2f2f692e696d6775722e636f6d2f557a4f746449692e706e67)  
 
+> In order to open the project in Arduino IDE you'd have to [download this repository](https://github.com/michalmonday/RFID-cloner/archive/master.zip), unzip it and navigate to:
+`RFID-cloner\rfidCloner 2\src\rfidCloner_2\` and open `rfidCloner_2.ino` file.
+
 5. Press upload button in Arduino IDE and apply some "sideways" pressure on the FT232RL to make sure its' pins are in contact with the metal holes of the device at all time during upload (see gif below).  
 
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/programming_gif.gif" width="400" />   
