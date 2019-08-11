@@ -99,24 +99,37 @@ The PCB has pins at the side that fit that module perfectly, FT232 can be inster
 
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/ft232rl%20inserted.jpg" width="400" />   <br>
 
-### Steps:
-1. Turn off the device and flip the left switch towards letter P (meaning "programming").  
-2. Insert the FT232RL module into the device as shown on the images above, then plug FT232RL into USB port in your PC.  
-3. Turn on the device (by using the right switch).  
-4. Open the project in Arduino IDE and select the following settings:  
+## Steps:
+### 1. Turn off the device and flip the left switch towards letter P (meaning "programming").  
+### 2. Insert the FT232RL module into the device as shown on the images above, then plug FT232RL into USB port in your PC.  
+### 3. Turn on the device (by using the right switch).  
+### 4. Install required libraries in Arduino IDE.  
+[Esp8266 for Arduino](https://github.com/esp8266/Arduino#installing-with-boards-manager) - the `Installing with boards manager` section (in README.md of the linked github repository) explains how to install it.  
+
+
+The three additional libraries ([Rfid](https://github.com/miguelbalboa/rfid/), [Esp8266 OLED](https://github.com/ThingPulse/esp8266-oled-ssd1306/), [LinkedList](https://github.com/ivanseidel/LinkedList)) should be put in the "libraries" folder on the Arduino IDE installation path. On my PC it's:  
+`C:\Program Files (x86)\Arduino\libraries`  
+
+If you're not sure whether the you copied them properly, the structure of the folders/files should be as on the following example:  
+`Arduino\libraries\LinkedList\README.md`  
+`Arduino\libraries\rfid\README.rst`  
+`Arduino\libraries\esp8266-oled-ssd1306\README.md` 
+ 
+You can download the updated versions of these libraries (hoping they will work), or you can use the ones [included in this repository](https://github.com/michalmonday/RFID-cloner/tree/master/rfidCloner%202/src/Working%20copy%20of%20libraries%20(in%20case%20if%20these%20will%20be%20modified%20in%20future)) which I recommend.  
+
+### 5. Open the project in Arduino IDE.  
+[Download the whole repository](https://github.com/michalmonday/RFID-cloner/archive/master.zip), unzip it and navigate to: `RFID-cloner\rfidCloner 2\src\rfidCloner_2\`, then open `rfidCloner_2.ino` file. and select the following settings:  
 
 ![settings image](https://camo.githubusercontent.com/d30cec81ca987c070bb87b6a17ad81a9f7631723/68747470733a2f2f692e696d6775722e636f6d2f557a4f746449692e706e67)  
 
-> In order to open the project in Arduino IDE you'd have to [download this repository](https://github.com/michalmonday/RFID-cloner/archive/master.zip), unzip it and navigate to:
-`RFID-cloner\rfidCloner 2\src\rfidCloner_2\` and open `rfidCloner_2.ino` file.
 
-5. Press upload button in Arduino IDE and apply some "sideways" pressure on the FT232RL to make sure its' pins are in contact with the metal holes of the device at all time during upload (see gif below).  
+### 6. Press upload button in Arduino IDE and apply some "sideways" pressure on the FT232RL to make sure its' pins are in contact with the metal holes of the device at all time during upload (see gif below).  
 
 <img src="https://raw.githubusercontent.com/michalmonday/files/master/RFID-Cloner/images%20first%20PCB/programming_gif.gif" width="400" />   
 
 The code should start compiling and uploading.  
 
-6. After upload is complete, remove the FT232RL, slide the left switch towards letter "W" (meaning "working mode") and reset device by using right switch (power switch).   
+### 7. After upload is complete, remove the FT232RL, slide the left switch towards letter "W" (meaning "working mode") and reset device by using right switch (power switch).   
 
 # Additional info
 The PCB is not perfect and requires:
